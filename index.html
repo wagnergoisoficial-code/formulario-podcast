@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Trilha - Experiência do Convidado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Montserrat', 'sans-serif'],
+            },
+            colors: {
+              navy: {
+                800: '#001242',
+                900: '#000B29', // Deep Navy specified
+                950: '#000514',
+              },
+              neon: {
+                cyan: '#00D2FF', // Updated Cyan
+                pink: '#BC13FE', // Updated Magenta
+              },
+              gold: {
+                400: '#FFD700', // Gold specified
+                500: '#E6C200',
+                600: '#B39700',
+              },
+              brand: {
+                50: '#f0fdf4',
+                100: '#dcfce7',
+                500: '#00D2FF',
+                600: '#00A3C4',
+                900: '#14532d',
+              }
+            },
+            boxShadow: {
+              'neon-cyan': '0 0 5px #00D2FF, 0 0 15px #00D2FF, 0 0 30px rgba(0, 210, 255, 0.3)',
+              'neon-pink': '0 0 5px #BC13FE, 0 0 15px #BC13FE, 0 0 30px rgba(188, 19, 254, 0.3)',
+              'gold-glow': '0 0 5px #FFD700, 0 0 15px #FFD700',
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'shine': 'shine 2s linear infinite',
+            },
+            keyframes: {
+              shine: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @media print {
+        @page {
+          margin: 0;
+          size: auto;
+        }
+        body {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          background-color: #000B29 !important;
+        }
+        body * {
+          visibility: hidden;
+        }
+        #printable-area, #printable-area * {
+          visibility: visible;
+        }
+        #printable-area {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          min-height: 100vh;
+          margin: 0;
+          padding: 40px !important;
+          background-color: #000B29 !important; /* Force Dark Background */
+          color: white !important;
+          border: none;
+        }
+        /* Ensure specific text colors print correctly */
+        .text-gold-400 { color: #FFD700 !important; }
+        .text-neon-cyan { color: #00D2FF !important; }
+        .text-neon-pink { color: #BC13FE !important; }
+        .border-neon-cyan { border-color: #00D2FF !important; }
+        .bg-navy-800 { background-color: #001242 !important; }
+      }
+      
+      /* Custom Scrollbar for Dark Mode */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000B29;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #001242; 
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00D2FF; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+  <body class="bg-navy-900 text-slate-200 antialiased selection:bg-neon-pink selection:text-white font-sans">
+    <div id="root"></div>
+  </body>
+</html>

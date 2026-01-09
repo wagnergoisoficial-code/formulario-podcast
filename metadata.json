@@ -1,0 +1,5 @@
+{
+  "name": "A Trilha - Gestor Jurídico",
+  "description": "Ferramenta para geração, assinatura e gestão de termos de uso de imagem e voz para o podcast A Trilha, com assistente jurídico via IA.",
+  "requestFramePermissions": []
+}
